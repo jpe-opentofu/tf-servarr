@@ -28,6 +28,7 @@ provider "registry.opentofu.org/devopsarr/radarr" {
     "zh:48b4380be6e9874218ba4715ae6bee516e8c91eb3d7f3d13289a1a7fbbd47d07",
     "zh:52abcf413396a4944b83c828c41bc6f412d4b4e27128acb491ccf7939d11fd94",
     "zh:5be9aa492a68417b179abe34c123ca45c8d40ea68739c3d694e10bc47cb7bbbd",
+    "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
     "zh:8be1fc63dcc3807107e1c27101bed2feaba2a48e497ed78dd20d88f77b5ce983",
     "zh:e101d09e7310a57e9b7d490b4650f2a3f89616e33b39da2f3e08dfd0d694208f",
     "zh:efe1fd0929e0779d694eb96c331f976307f53c01c815194a6adde848a754a9bd",
@@ -58,6 +59,7 @@ provider "registry.opentofu.org/devopsarr/sonarr" {
     "zh:592b50657b7b0e18c7af65ed52bd268fd1380afd4bc602b0ecabd25e3b09d562",
     "zh:5a7c292c4eb4719fa7c17f2fbcaeb27100e76006e7e56d0afad904a7a9a4733f",
     "zh:6982ac147556608765ba37c7bf0f8eba939b1d3de68c649200f9ba19ce91dffd",
+    "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
     "zh:8abbd54e3dd965828a16aaeedfe75501f283f1f7581c440359286b3f79705f69",
     "zh:95df93a1b42761003543af803f0e14bde90a48b5141c6af2c86ca78aaf2ed19e",
     "zh:c643fcfb607ac03ec515b31b95202b3cc0e43602f95c8540a0d767a0ee745461",
@@ -68,7 +70,8 @@ provider "registry.opentofu.org/devopsarr/sonarr" {
 }
 
 provider "registry.opentofu.org/hashicorp/vault" {
-  version = "5.13.0"
+  version     = "5.13.0"
+  constraints = "5.13.0"
   hashes = [
     "h1:0AB7gNVkGW2Ge61ik00qIGhPv6vBMSIZE2d3JN8kZkk=",
     "h1:AeEalhj6HnCLaLdZOO3v/qODl7grbmlTX4s38QAlRVM=",
