@@ -7,7 +7,7 @@ natively; ephemeral KV reads supply the application endpoints and API keys.
 Download-client wiring is intentionally owned by the existing
 Ansible configuration repository's `servarr_wiring` role. The prior state entries are
 forgotten with `destroy = false`, so migration does not remove live clients and
-provider limitations cannot persist its password in state.
+the state holds no client password.
 
 Local validation is backend-free:
 
