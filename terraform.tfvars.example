@@ -6,6 +6,3 @@ sonarr_api_key = "REPLACE_FROM_SECRET_STORE" # SONARR_API_KEY
 
 radarr_url     = "http://192.168.55.223:7878"
 radarr_api_key = "REPLACE_FROM_SECRET_STORE" # RADARR_API_KEY
-
-qbittorrent_host     = "192.168.55.224"
-qbittorrent_password = "REPLACE_FROM_SECRET_STORE" # QBITTORRENT_ADMIN_PASSWORD

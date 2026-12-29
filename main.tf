@@ -1,8 +1,6 @@
 # Declarative Sonarr/Radarr structural config via the devopsarr providers — the
 # CI-reachable replacement for the hand-rolled servarr wiring. `tofu plan`
-# doubles as drift detection. Prowlarr lives behind the download-vpn killswitch
-# and is handled separately (see README); TRaSH custom-formats/quality come from
-# Configarr.
+# doubles as drift detection. TRaSH custom-formats/quality come from Configarr.
 
 provider "vault" {
   skip_child_token = true
@@ -69,6 +67,6 @@ removed {
   }
 }
 
-# Secret-bearing qBittorrent wiring is owned by the Ansible configuration
+# Secret-bearing download-client wiring is owned by the Ansible configuration
 # repository's servarr_wiring role. The provider does not expose ephemeral/write-only fields
 # for this resource, so keeping it here would copy OpenBao values into state.
