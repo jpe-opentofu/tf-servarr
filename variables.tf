@@ -9,7 +9,7 @@ variable "openbao_kv_mount" {
 
 variable "openbao_media_path" {
   type        = string
-  description = "OpenBao path containing Sonarr, Radarr, and qBittorrent runtime values"
+  description = "OpenBao path containing the Sonarr and Radarr runtime values"
   default     = "apps/media"
 }
 
