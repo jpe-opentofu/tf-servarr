@@ -13,14 +13,21 @@ ephemeral "vault_kv_secret_v2" "media" {
   name  = var.openbao_media_path
 }
 
+# The keys come from the entry of each app, the one place where a rotation renews them.
+ephemeral "vault_kv_secret_v2" "app" {
+  for_each = toset(["sonarr", "radarr"])
+  mount    = var.openbao_kv_mount
+  name     = "${var.openbao_media_path}/${each.key}"
+}
+
 provider "sonarr" {
   url     = ephemeral.vault_kv_secret_v2.media.data["SONARR_URL"]
-  api_key = ephemeral.vault_kv_secret_v2.media.data["SONARR_API_KEY"]
+  api_key = ephemeral.vault_kv_secret_v2.app["sonarr"].data["SONARR_API_KEY"]
 }
 
 provider "radarr" {
   url     = ephemeral.vault_kv_secret_v2.media.data["RADARR_URL"]
-  api_key = ephemeral.vault_kv_secret_v2.media.data["RADARR_API_KEY"]
+  api_key = ephemeral.vault_kv_secret_v2.app["radarr"].data["RADARR_API_KEY"]
 }
 
 # --- Sonarr ------------------------------------------------------------------
