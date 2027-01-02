@@ -1,19 +1,25 @@
 # Servarr Configuration Workspace
 
-The `tofu-proxmox-servarr-config` Terrakube workspace manages Sonarr and Radarr
-root folders with the devopsarr providers. Terrakube obtains OpenBao identity
-natively; ephemeral KV reads supply the application endpoints and API keys.
+The `tofu-proxmox-servarr-config` Terrakube workspace manages the root folders of Sonarr and Radarr
+with the devopsarr providers. Terrakube logs in to OpenBao with its workload identity; ephemeral
+reads supply the addresses and API keys of the applications.
 
-Download-client wiring is intentionally owned by the existing
-Ansible configuration repository's `servarr_wiring` role. The prior state entries are
-forgotten with `destroy = false`, so migration does not remove live clients and
-the state holds no client password.
+The `servarr_wiring` role of the Ansible configuration repository owns the download clients,
+so the state holds no client password.
 
-Local validation is backend-free:
+## Installation
+
+`TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` select the Terrakube server. Without them, work offline:
 
 ```bash
 tofu init -backend=false
+```
+
+## Usage
+
+```bash
 tofu validate
+tofu test
 ```
 
 Credentialed plan, import, and apply operations run only in Terrakube.
