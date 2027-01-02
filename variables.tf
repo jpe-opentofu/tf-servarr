@@ -1,6 +1,3 @@
-# Runtime endpoints and credentials are read ephemerally from OpenBao by the
-# Terrakube job. Only the non-secret path contract is configured here.
-
 variable "openbao_kv_mount" {
   type        = string
   description = "OpenBao KV v2 mount containing the media application contract"

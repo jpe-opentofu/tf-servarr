@@ -9,7 +9,7 @@ so the state holds no client password.
 
 ## Installation
 
-`TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` select the Terrakube server. Without them, work offline:
+`TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` select the Terrakube server. Without them, start without the backend:
 
 ```bash
 tofu init -backend=false
