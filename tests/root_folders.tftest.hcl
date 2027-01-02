@@ -4,7 +4,6 @@ mock_provider "sonarr" {}
 
 mock_provider "vault" {}
 
-# Downloads and the library share one file system under /data, so an import is a hardlink.
 run "every_root_folder_is_its_own_folder_under_data" {
   command = plan
 
